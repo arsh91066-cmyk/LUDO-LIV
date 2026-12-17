@@ -1,0 +1,6 @@
+{
+  "name": "Ludo Live",
+  "description": "Free multiplayer Ludo mobile game for Android & iOS with live video calling, camera-off mode, real-time chat, and random world matchmaking.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

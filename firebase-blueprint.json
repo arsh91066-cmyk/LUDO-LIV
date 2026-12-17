@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "ActiveMatchSession": {
+      "title": "ActiveMatchSession",
+      "description": "Tracks an authenticated player's active Ludo match so they can reconnect at their exact position after closing the app.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "description": "Server room identifier for the active match.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomCode": {
+          "type": "string",
+          "description": "6-character room code for the active match.",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "mode": {
+          "type": "string",
+          "description": "Match player count mode.",
+          "enum": ["2p", "3p", "4p"]
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name shown at the table.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "description": "Whether the match session pointer is active or ended.",
+          "enum": ["active", "ended"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the active session record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the active session record was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "roomId",
+        "roomCode",
+        "mode",
+        "displayName",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/activeMatches/{userId}": {
+      "schema": {
+        "$ref": "#/entities/ActiveMatchSession"
+      },
+      "description": "Per-user active match recovery pointer keyed by Firebase Auth UID."
+    }
+  }
+}
