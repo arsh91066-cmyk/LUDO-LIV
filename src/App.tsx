@@ -62,17 +62,21 @@ import {
 type ScreenState = 'GUEST_ENTRY' | 'LOBBY_HOME' | 'MATCHMAKING' | 'ROOM';
 type AuthTab = 'guest' | 'email';
 
-// APK / WebView mein page ka host "localhost" ya file:// hota hai, wahan game server nahi hota.
-// Isliye server ka asli URL yahan set hai (env VITE_SERVER_URL se override ho sakta hai).
-const DEFAULT_SERVER_URL =
-  'https://ais-dev-auqspp42vv556b6z6bsn2w-768211210680.asia-northeast1.run.app';
+// Browser mein app apne hi server (jahan se khuli hai) se baat karti hai.
+// APK / WebView mein page ka host "localhost" ya file:// hota hai, wahan server nahi hota,
+// isliye wahan neeche wala RENDER_SERVER_URL use hota hai (env VITE_SERVER_URL se override ho sakta hai).
+const RENDER_SERVER_URL = 'https://YOUR-RENDER-LINK.onrender.com';
 
 function getServerOrigin(): string {
   const envUrl = (import.meta.env.VITE_SERVER_URL as string | undefined)?.trim();
   if (envUrl) return envUrl.replace(/\/+$/, '');
-  const {protocol, host, origin} = window.location;
-  const isHostedServer = (protocol === 'https:' || protocol === 'http:') && host.endsWith('.run.app');
-  return isHostedServer ? origin : DEFAULT_SERVER_URL;
+  const {protocol, host, origin, hostname} = window.location;
+  const isWebHost =
+    (protocol === 'https:' || protocol === 'http:') &&
+    hostname !== 'localhost' &&
+    hostname !== '127.0.0.1' &&
+    hostname !== 'appassets.androidplatform.net';
+  return isWebHost ? origin : RENDER_SERVER_URL;
 }
 
 function getWsUrl(): string {
